@@ -1,5 +1,8 @@
 vim9script
 
+#set runtimepath+=/usr/local/opt/fzf
+ru xdg.vim
+
 filetype plugin indent on
 
 ## vim settings
@@ -26,8 +29,6 @@ set ttimeoutlen=50
 set grepformat=%f:%l:%m,%f:%l%m,%f\ \ %l%m,%f
 set grepprg=grep\ -nh
 set autoread
-
-set runtimepath+=/usr/local/opt/fzf
 
 nnoremap <ESC><ESC> :nohlsearch<CR>
 
