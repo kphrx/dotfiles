@@ -1,7 +1,13 @@
 vim9script
 
 #set runtimepath+=/usr/local/opt/fzf
+
 ru xdg.vim
+var state = empty($XDG_STATE_HOME)  ? expand("~/.local/state") : expand("$XDG_STATE_HOME")
+var backup = state .. "/vim/backup"
+mkdir(backup, 'p', 0o700)
+&backupdir = backup
+&directory = backup
 
 filetype plugin indent on
 
@@ -16,11 +22,9 @@ elseif has('python_compiled')
   set pyxversion=2
 endif
 
-set backupdir=$HOME/.vim/backup
 set clipboard&
 set clipboard^=unnamed
 set clipboard^=unnamedplus
-set directory=$HOME/.vim/backup
 set hidden
 set incsearch
 set mouse=a
